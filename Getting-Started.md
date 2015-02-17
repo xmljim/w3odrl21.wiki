@@ -10,4 +10,15 @@ Now that we have a `PolicyBuilder`, we can use methods to create a new `IOdrlDoc
 
 ###Creating a new Document (no parsing)
 Using the PolicyBuilder:
+
     IOdrlDocument document = builder.newDocument();
+
+###Parsing an ODRL document
+We'll get into more specifics about `IOdrlParser` implementations later, but for the time being we can use the `ParserFactory` to instantiate a default parser for either XML or JSON encoding.  Let's assume we're using XML on the file system:
+
+    File f = new File("/path/to/odrl/data/policy.xml");
+    IOdrlParser xmlParser = ParserFactory.newDefaultXmlParser();
+    IOdrlDocument document = builder.parse(xmlParser, f);
+
+Now you can begin working with the ODRL data.
+    
